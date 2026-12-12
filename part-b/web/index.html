@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew Buddy | Daily Brew</title>
+  <style>
+    :root{color-scheme:light;--page:#faf6f0;--nude:#efe3d3;--sand:#e0ccb4;--accent:#874a2e;--deep:#3b2a20;--muted:#6b5648;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--deep);background:var(--page)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--page)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(18px,calc((100vw - 900px)/2));border-bottom:1px solid var(--sand);background:#fffaf4}header h1{margin:0;font:600 1.45rem Georgia,serif}a{color:var(--accent);font-weight:650}main{max-width:760px;margin:auto;padding:24px 16px 50px}.intro{margin:0 0 18px;color:var(--muted)}.chips{display:grid;gap:8px;margin-bottom:18px}.chip,button{font:inherit;cursor:pointer}.chip{padding:10px 12px;border:1px solid var(--sand);border-radius:14px;background:#fffaf4;color:var(--deep);text-align:left}.chip:hover{border-color:var(--accent)}.transcript{display:grid;gap:14px;min-height:200px;max-height:55vh;overflow-y:auto;padding:14px;border:1px solid var(--sand);border-radius:20px;background:#fffaf4}.message{max-width:95%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.user{justify-self:end;background:var(--nude)}.assistant{justify-self:start;background:var(--page);border:1px solid var(--sand)}.error{color:#8a241b}.how{margin-top:10px;padding:10px;border-radius:12px;background:var(--nude);font-size:.86rem}.how summary{font-weight:700;cursor:pointer}.how ul{padding-left:20px}.compose{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}label{grid-column:1/-1;font-weight:650}textarea{width:100%;min-height:48px;max-height:140px;resize:vertical;padding:12px;border:1px solid var(--sand);border-radius:12px;background:white;color:var(--deep);font:inherit}button{min-width:80px;padding:10px 16px;border:0;border-radius:12px;background:var(--accent);color:white;font-weight:700}button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:3px solid #c27a4e;outline-offset:3px}.status{min-height:1.5em;margin:7px 2px;color:var(--muted)}@media(min-width:600px){main{padding-top:36px}.chips{grid-template-columns:repeat(3,1fr)}.chip{font-size:.86rem}}
+  </style>
+</head>
+<body>
+  <header><h1>Brew Buddy</h1><a href="http://localhost:8000">Part A product page</a></header>
+  <main>
+    <p class="intro">Ask about Daily Brew, delivery, or your order.</p>
+    <div class="chips" aria-label="Example questions">
+      <button class="chip" type="button">How long can I keep Daily Brew after opening?</button>
+      <button class="chip" type="button">My order hasn't arrived. Can you check its status?</button>
+      <button class="chip" type="button">When should my order ship, and how long does delivery take?</button>
+    </div>
+    <section id="transcript" class="transcript" aria-label="Chat transcript" aria-live="polite" aria-relevant="additions text"></section>
+    <p id="status" class="status" role="status"></p>
+    <form id="form" class="compose">
+      <label for="question">Your question</label>
+      <textarea id="question" maxlength="500" required></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </main>
+  <script>
+    const transcript=document.querySelector('#transcript'),form=document.querySelector('#form'),input=document.querySelector('#question'),send=document.querySelector('#send'),status=document.querySelector('#status');
+    function line(parent,tag,text,cls){const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=text;parent.append(node);return node}
+    function details(parent,data){const box=document.createElement('details');box.className='how';const summary=document.createElement('summary');summary.textContent='How this was answered';box.append(summary);if(data.bypassed){line(box,'p','Order handoff: no model call')}else{line(box,'p','Retrieved KB entries:');const list=document.createElement('ul');for(const item of data.retrieved||[]){line(list,'li',item.id+' — '+item.text)}if(!data.retrieved?.length)line(list,'li','No matching entries');box.append(list)}const cost=data.cost||{};line(box,'p','Tokens: input '+data.input_tokens+', output '+data.output_tokens+' (usage: '+data.usage_source+')');line(box,'p','Estimated cost: Mine '+(cost.mine_rs===null?'unavailable':'Rs '+Number(cost.mine_rs).toFixed(6))+'; baseline '+(cost.baseline_rs===null?'unavailable':'Rs '+Number(cost.baseline_rs).toFixed(6)));line(box,'p','Latency: '+(data.latency_s??'—')+' s · Model: '+(data.model||'—'));parent.append(box)}
+    async function ask(question){line(transcript,'div',question,'message user');const pending=line(transcript,'div','Thinking...','message assistant');send.disabled=true;status.textContent='';try{const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Request failed');pending.textContent=data.answer;details(pending,data)}catch(error){pending.classList.add('error');pending.textContent=error.message||'Could not reach Brew Buddy.'}finally{send.disabled=false;transcript.scrollTop=transcript.scrollHeight}}
+    form.addEventListener('submit',event=>{event.preventDefault();const question=input.value.trim();if(!question)return;input.value='';ask(question)});
+    document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;ask(input.value);input.value=''}));
+  </script>
+</body>
+</html>

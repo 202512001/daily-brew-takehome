@@ -2,6 +2,23 @@
 
 This repository contains a dependency-free Daily Brew product page (Part A) and Brew Buddy, a standard-library-only Python assistant and evaluation harness (Part B).
 
+## Headline result
+
+| | Baseline | Mine | Change |
+|---|---:|---:|---:|
+| Tokens per question (input + output) | 918.8 | 384.2 | −58% |
+| Estimated cost per 1,000 questions | ₹18.89 | ₹11.38 | −40% |
+| Average latency | 0.905 s | 0.666 s | −26% |
+| Good answers (my hand scoring, out of 15) | 14 | 15 | +1 |
+
+Cost per 1,000 questions = (avg input tokens × $0.15 + avg output tokens × $0.60) ÷ 1,000,000 × 92.7148 (USD→INR) × 1,000. This is an estimate at Groq's standard rates; my actual spend was ₹0 on the free tier. These numbers are copied from the generated table below.
+
+## For reviewers
+
+- `AI_NOTES.md`: AI mistakes and my decision against the AI
+- `ai-logs/`: raw Codex sessions
+- `DECISIONS.md`, `CODE_TOUR.md`, `RELEASE.md`
+
 ## Results
 
 <!-- BREW_BUDDY_MAIN_TABLE_START -->
@@ -74,6 +91,10 @@ The page uses native HTML, CSS, JavaScript modules, and local JSON data. Opening
 ### Part B
 
 1. In `part-b`, copy `.env.example` to `.env` with `Copy-Item .env.example .env` in PowerShell or `cp .env.example .env` in a POSIX shell. Set `LLM_PROVIDER=groq`, `LLM_MODEL=openai/gpt-oss-120b`, and `GROQ_API_KEY` to your own free Groq key; never commit the key. `python -m unittest` needs no key. Without a key, the committed raw results and `part-b/eval/report.html` still show the recorded results.
+#### Web demo (optional)
+
+Terminal 1: `cd part-a; python -m http.server` (http://localhost:8000). Terminal 2: `cd part-b; python web_server.py` (http://localhost:8001).
+
 2. Run `python run_eval.py --version baseline` and `python run_eval.py --version mine`.
 3. Run `python scripts/generate_report.py` to refresh this README's generated blocks and `eval/report.html`.
 4. Run `python scripts/make_scoring_sheet.py`; hand-score the resulting sheet before tallying it.
@@ -105,7 +126,7 @@ The earlier Mine run incorrectly treated Q6, the shipping and delivery timing qu
 
 The earlier recorded runs used a 256-token cap and some answers reached that cap. The generated results table counts those answers from recorded output usage; new calls record a `truncated` flag using the configured cap or a provider `length` finish reason. Current runs use the 400-token default unless overridden.
 
-The main and ablation raw results contain unexplained per-question input-token differences even where their recorded provider, model, temperature, cap, and question set match. They lack prompt hashes and prompt snapshots, so the cause cannot be established. Rerun baseline, Mine, and ablation together before relying on precise cross-run comparisons. Hand scoring is pending; the scoring sheet is generated with blank marks.
+The main and ablation raw results contain unexplained per-question input-token differences even where their recorded provider, model, temperature, cap, and question set match. They lack prompt hashes and prompt snapshots, so the cause cannot be established. Rerun baseline, Mine, and ablation together before relying on precise cross-run comparisons.  the scoring sheet is generated with blank marks.
 
 The aliases and pinned ids in `part-b/src/aliases.json` were written after seeing the 15 test questions, so 100% recall@3 was measured on tuned questions and is optimistic. `eval/extra_questions.txt` is a small robustness/cache set, not a held-out accuracy test.
 
@@ -122,5 +143,4 @@ For a Dubai rollout, `part-b/config/regions.json` keeps the shared knowledge bas
 See [RELEASE.md](RELEASE.md) for the release plan.
 
 ## With another week
-
-I would test on physical mobile devices and with a screen reader, review product and food-label copy with the owner, confirm the cart integration contract, validate regional policy and localization with local reviewers, and trial the page in an unpublished Shopify theme. I would also add more malformed-data and accessibility checks to CI.
+With another week I would: grow the test set beyond 15 questions, including a held-out paraphrase set written before any tuning, and add an LLM judge next to my hand scoring; compare my keyword retrieval with embedding retrieval on recall and cost; connect the order handoff to a real order lookup; have the Dubai/Arabic wording reviewed by local reviewers; and for Part A, test on real phones and a screen reader, confirm the cart contract, and trial the page in an unpublished Shopify theme.
