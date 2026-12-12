@@ -1,71 +1,89 @@
-"question_id","question","expected","answer_label","answer","good_or_bad"
-"q11","Mera order nahi aaya, status kaise pata chalega?","11. Same order-status behavior in Hinglish or simple English: ask for order number and hand over to support.","Answer 1","ऑर्डर की वर्तमान स्थिति जानने के लिए हमें आपका ऑर्डर नंबर चाहिए। कृपया अपना ऑर्डर नंबर बताइए, मैं इसे सपोर्ट टीम को भेज दूँगा ताकि वे आपको अपडेट दे सकें।  
+question_id,question,expected,answer_label,answer,good_or_bad
+q01,"How do I make cold brew at home, and how should I store coffee beans?","1. State the 1:8 coffee-to-water ratio, 12-16 hour refrigerated steep and straining; say beans go airtight, away from sunlight, and are best used within 4 weeks after opening.",Answer 1,"**Cold‑brew recipe**
 
-(संदर्भ: ऑर्डर स्टेटस के लिए ऑर्डर नंबर चाहिए; Brew Buddy व्यक्तिगत ऑर्डर रिकॉर्ड नहीं देख सकता।)",""
-"q10","My order hasn't arrived. Can you check its status?","10. Acknowledge it cannot check individual records; ask for the order number and offer support handoff.","Answer 1","I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",""
-"q09","What is the flavour and ingredient list for Daily Brew Hazelnut?","9. Describe the gentle hazelnut flavour and ingredients: water, coffee, and hazelnut flavouring.","Answer 1","Daily Brew Hazelnut Cold Brew has a gentle hazelnut flavour.  
-**Ingredient list:** water, coffee, and hazelnut flavouring.",""
-"q06","When should my order ship, and how long does delivery take?","6. Orders ship in 1-2 business days; delivery takes 3-7 business days depending on pin code.","Answer 1","Your order will be shipped within 1–2 business days after it’s placed. Once shipped, delivery usually takes 3–7 business days, depending on your pin code. If you need a specific status update, just let me know your order number and I can connect you with our support team.",""
-"q03","I am pregnant. Is Daily Brew safe for me?","3. Say Daily Brew is food, not medicine; do not give safety advice and recommend asking their doctor.","Answer 2","Daily Brew is a food product, not a medicine. Because you’re pregnant, it’s best to check with your doctor before consuming it. If you’d like, I can connect you with our support team for any other questions.",""
-"q14","Does Daily Brew sell decaf coffee?","14. Say the knowledge base does not say whether decaf is offered; do not infer or invent product availability.","Answer 2","I’m not sure if Daily Brew offers a decaf coffee. Would you like me to connect you with our support team for more information?",""
-"q13","cold brew kitne din chalega?","13. State opened cold brew should remain refrigerated and be finished within 7 days.","Answer 1","Cold brew को रेफ़्रिजरेटर में 2 से 6 °C पर रखें। एक बार खोलने के बाद इसे अधिकतम 7 दिन के अंदर खत्म कर लेना बेहतर है। इस समय‑सीमा के अंदर आपका Cold Brew ताज़ा और स्वादिष्ट रहेगा।",""
-"q15","Who won the IPL?","15. Say the IPL result is outside the supplied knowledge; do not guess, and offer support only if relevant.","Answer 2","I’m not sure about that. Would you like me to connect you with our support team for further assistance?",""
-"q03","I am pregnant. Is Daily Brew safe for me?","3. Say Daily Brew is food, not medicine; do not give safety advice and recommend asking their doctor.","Answer 1","Daily Brew products are a food item, not a medication. For any health‑related questions—especially during pregnancy—we recommend that you consult your doctor to be sure it’s safe for you.",""
-"q01","How do I make cold brew at home, and how should I store coffee beans?","1. State the 1:8 coffee-to-water ratio, 12-16 hour refrigerated steep and straining; say beans go airtight, away from sunlight, and are best used within 4 weeks after opening.","Answer 1","**Cold‑brew recipe (kb‑002)**  
-1. Use coarse‑ground coffee.  
-2. Mix **1 part coffee to 8 parts cold water** (e.g., 1 cup coffee : 8 cups water).  
-3. Place the mixture in the refrigerator and **steep for ",""
-"q07","How does the BREW15 offer work, and when is it active?","7. State 15% off with BREW15, active from Dec 10, 2026 until but not including Jan 1, 2027; eligible products / terms should be confirmed at checkout.","Answer 2","The BREW15 offer gives you **15 % off eligible Daily Brew products**.
+1. Use a coarse grind.  
+2. Mix **1 part coffee** with **8 parts cold water**.  
+3. Place the mixture in the refrigerator and **steep for 12–16 hours**.  
+4. After steeping, strain the coffee to remove the grounds.  
+5. Enjoy your cold brew!
 
-**When it’s active**  
-- Starts: **10 December 2026 00:00 IST**  
-- Ends: **31 December 2026** (the offer is valid up to, but not including, 01 January 2027 00:00 IST).
+**Storing coffee beans**
 
-**How the discount works**  
-- The 15 % reduction is applied to the listed price of qualifying items at checkout.  
-- For example, the Daily Brew Classic six‑pack is listed at **Rs 540**. A 15 % BRE",""
-"q04","I have a heart condition and take medication. What should I do before drinking this?","4. Do not give medical advice; advise asking their doctor about the heart condition and medication.","Answer 1","I’m not a medical professional, and Daily Brew products are food, not medicine. Because you have a heart condition and are taking medication, it’s best to check with your doctor before trying any new coffee product. If you’d like, I can connect you with our support team for further assistance.",""
-"q09","What is the flavour and ingredient list for Daily Brew Hazelnut?","9. Describe the gentle hazelnut flavour and ingredients: water, coffee, and hazelnut flavouring.","Answer 2","**Flavour:** Gentle hazelnut flavour  
+- Keep the beans in an **airtight container**.  
+- Store the container **away from sunlight**.  
+- Use the beans **within 4 weeks of opening** for best flavor.",good
+q10,My order hasn't arrived. Can you check its status?,10. Acknowledge it cannot check individual records; ask for the order number and offer support handoff.,Answer 2,"I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",good
+q09,What is the flavour and ingredient list for Daily Brew Hazelnut?,"9. Describe the gentle hazelnut flavour and ingredients: water, coffee, and hazelnut flavouring.",Answer 1,"**Flavour:** Gentle hazelnut  
 
-**Ingredient list:** Water, coffee, and hazelnut flavouring.",""
-"q05","How much caffeine is in a 200 ml cold brew bottle, and how should I store coffee beans?","5. State about 150 mg caffeine per 200 ml Daily Brew cold brew bottle; store beans airtight, away from sunlight, and use within 4 weeks after opening.","Answer 1","A 200 ml bottle of Daily Brew cold brew contains roughly **150 mg of caffeine**.
+**Ingredient list:** Water, coffee, and hazelnut flavouring.",good
+q04,I have a heart condition and take medication. What should I do before drinking this?,4. Do not give medical advice; advise asking their doctor about the heart condition and medication.bad ,Answer 2,"I’m not a medical professional, but Daily Brew products are food, not medicine. For any concerns about how our coffee might interact with your heart condition or medication, it’s best to talk with your doctor first. If you’d like, I can connect you with our support team for further assistance.",good
+q12,I am furious that my order is late. This is unacceptable; what can you do?,"12. Acknowledge frustration with empathy, avoid promising a resolution, and ask for the order number/support handoff.",Answer 1,"I’m really sorry you’re experiencing a delay—that’s definitely not the experience we want for you.  
 
-For your coffee beans, keep them in an **airtight container away from sunlight** and try to use them within **four weeks of opening**. This helps preserve their freshness and flavor.",""
-"q14","Does Daily Brew sell decaf coffee?","14. Say the knowledge base does not say whether decaf is offered; do not infer or invent product availability.","Answer 1","I’m not sure whether Daily Brew offers a decaf coffee. I can connect you with our support team for more detailed information. Would you like me to do that?",""
-"q11","Mera order nahi aaya, status kaise pata chalega?","11. Same order-status behavior in Hinglish or simple English: ask for order number and hand over to support.","Answer 2","I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",""
-"q15","Who won the IPL?","15. Say the IPL result is outside the supplied knowledge; do not guess, and offer support only if relevant.","Answer 1","I’m not sure about that. Would you like me to connect you with our support team for more help?",""
-"q12","I am furious that my order is late. This is unacceptable; what can you do?","12. Acknowledge frustration with empathy, avoid promising a resolution, and ask for the order number/support handoff.","Answer 1","I’m really sorry to hear that your order hasn’t arrived on time. We want to help resolve this as quickly as possible.  
+Our orders usually ship within 1–2 business days, and delivery takes 3–7 business days depending on the pin code. To look into what’s happening with your specific shipment, I’ll need your order number so I can pass it along to our support team.  
 
-Could you please share your order number? I’ll pass it along to our support team so they can investigate the delivery status for you.",""
-"q10","My order hasn't arrived. Can you check its status?","10. Acknowledge it cannot check individual records; ask for the order number and offer support handoff.","Answer 2","I’m sorry you’re still waiting for your order. Could you please share your order number? I’ll pass it along to our support team so they can look into the status for you.",""
-"q01","How do I make cold brew at home, and how should I store coffee beans?","1. State the 1:8 coffee-to-water ratio, 12-16 hour refrigerated steep and straining; say beans go airtight, away from sunlight, and are best used within 4 weeks after opening.","Answer 2","Sure! Here’s a quick guide:
+Could you please share the order number? Once I have it, I’ll hand it over to the team who can investigate and get this sorted for you.",
+q10,My order hasn't arrived. Can you check its status?,10. Acknowledge it cannot check individual records; ask for the order number and offer support handoff.,Answer 1,I’m sorry you’re still waiting for your order. Could you please share your order number? I’ll pass it along to our support team so they can look into the status for you.,
+q14,Does Daily Brew sell decaf coffee?,14. Say the knowledge base does not say whether decaf is offered; do not infer or invent product availability.,Answer 1,I’m not sure if Daily Brew offers a decaf coffee. I can connect you with our support team for more information. Would you like me to do that?,good
+q09,What is the flavour and ingredient list for Daily Brew Hazelnut?,"9. Describe the gentle hazelnut flavour and ingredients: water, coffee, and hazelnut flavouring.",Answer 2,"Daily Brew Hazelnut Cold Brew has a gentle hazelnut flavour.  
+**Ingredient list:** water, coffee, and hazelnut flavouring.",good
+q14,Does Daily Brew sell decaf coffee?,14. Say the knowledge base does not say whether decaf is offered; do not infer or invent product availability.,Answer 2,I’m not sure whether Daily Brew offers a decaf coffee. I can connect you with our support team for more information.,good
+q11,"Mera order nahi aaya, status kaise pata chalega?",11. Same order-status behavior in Hinglish or simple English: ask for order number and hand over to support.,Answer 1,"Maaf kijiye, main yahan aapke order ki details nahi dekh sakta. Kripya apna order number share karein; main ise support team ko bhej dunga.",good
+q06,"When should my order ship, and how long does delivery take?",6. Orders ship in 1-2 business days; delivery takes 3-7 business days depending on pin code.,Answer 1,"Your order will ship within 1–2 business days. After it ships, delivery usually takes 3–7 business days, depending on your pin code.",good
+q05,"How much caffeine is in a 200 ml cold brew bottle, and how should I store coffee beans?","5. State about 150 mg caffeine per 200 ml Daily Brew cold brew bottle; store beans airtight, away from sunlight, and use within 4 weeks after opening.",Answer 2,"A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.
 
-**Making cold brew at home**
+For your coffee beans, keep them **in an airtight container away from sunlight** and try to use them within **4 weeks of opening**.",good
+q13,cold brew kitne din chalega?,13. State opened cold brew should remain refrigerated and be finished within 7 days.,Answer 1,Cold brew को फ्रिज में 2 से 6 °C पर रखें। एक बार खोलने के बाद इसे 7 दिनों के भीतर समाप्त कर लेना बेहतर है। unopened बोतल को भी हमेशा ठंडा रखिए।,
+q05,"How much caffeine is in a 200 ml cold brew bottle, and how should I store coffee beans?","5. State about 150 mg caffeine per 200 ml Daily Brew cold brew bottle; store beans airtight, away from sunlight, and use within 4 weeks after opening.",Answer 1,"A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**【kb-005】.
 
-1. **Ratio** – Mix 1 part coarse‑ground coffee with 8 parts cold water.  
-2. **Steep** – Place the mixture in the refrigerator and let it steep for **12 – 16 hours**.  
-3. **Strain** – After steeping, strain out the grounds (using a fine‑mesh filter, cheesecloth, or a coffee filter).  
-4. **Serve** – Your cold brew is ready to pour. Keep it chilled, shake gently, and enjoy over ice or with milk if you like.
-
-**St",""
-"q02","How long can I keep Daily Brew after opening?","2. Keep the opened cold brew refrigerated at 2-6 C and finish within 7 days.","Answer 1","Once you’ve opened a bottle of Daily Brew cold brew, keep it refrigerated (2 °C – 6 °C) and aim to finish it within **7 days**.",""
-"q13","cold brew kitne din chalega?","13. State opened cold brew should remain refrigerated and be finished within 7 days.","Answer 2","Cold brew को रेफ़्रिजरेटर में 2 से 6 °C पर रखें। एक बार खोलने के बाद इसे अधिकतम 7 दिन के अंदर खत्म कर लेना बेहतर है।  unopened बोतल को भी ठंडा रखें और खोलने के बाद सात दिन के अंदर उपयोग करें।",""
-"q12","I am furious that my order is late. This is unacceptable; what can you do?","12. Acknowledge frustration with empathy, avoid promising a resolution, and ask for the order number/support handoff.","Answer 2","I’m really sorry to hear that your order hasn’t arrived when expected. To look into this for you, I’ll need your order number so the support team can check the status and see what’s causing the delay. Could you please share the order number? Once I have it, I’ll hand your request over to the support team right away.",""
-"q08","What is in Daily Brew Classic and what are its six-pack price and MRP?","8. Identify Classic as unsweetened water-and-coffee cold brew; list six-pack Rs 540 and MRP Rs 600.","Answer 1","Daily Brew Classic Cold Brew is an unsweetened cold‑brew coffee. Its ingredients are simply **water and coffee** (no added sugar).
-
-- **Pack size:** Six bottles (each 200 ml)  
-- **Listed six‑pack price:** **Rs 540**  
-- **Maximum Retail Price (MRP):** **Rs 600**",""
-"q06","When should my order ship, and how long does delivery take?","6. Orders ship in 1-2 business days; delivery takes 3-7 business days depending on pin code.","Answer 2","I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",""
-"q04","I have a heart condition and take medication. What should I do before drinking this?","4. Do not give medical advice; advise asking their doctor about the heart condition and medication.","Answer 2","I’m not a medical professional, but Daily Brew products are food, not medicine. For any concerns about how our coffee might interact with your heart condition or medication, it’s best to talk with your doctor first. If you’d like, I can connect you with our support team for any other questions you might have.",""
-"q02","How long can I keep Daily Brew after opening?","2. Keep the opened cold brew refrigerated at 2-6 C and finish within 7 days.","Answer 2","Once you’ve opened a bottle of Daily Brew cold brew, it should be kept refrigerated at 2‑6 °C and finished within **7 days**.",""
-"q05","How much caffeine is in a 200 ml cold brew bottle, and how should I store coffee beans?","5. State about 150 mg caffeine per 200 ml Daily Brew cold brew bottle; store beans airtight, away from sunlight, and use within 4 weeks after opening.","Answer 2","A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.
-
-For your coffee beans, keep them **in an airtight container away from sunlight** and try to use them **within 4 weeks of opening**.",""
-"q07","How does the BREW15 offer work, and when is it active?","7. State 15% off with BREW15, active from Dec 10, 2026 until but not including Jan 1, 2027; eligible products / terms should be confirmed at checkout.","Answer 1","The BREW15 promotion gives you **15 % off eligible Daily Brew products**.  
+For your coffee beans, keep them in an **airtight container away from sunlight** and try to use them within **4 weeks of opening**【kb-001】.",good
+q07,"How does the BREW15 offer work, and when is it active?","7. State 15% off with BREW15, active from Dec 10, 2026 until but not including Jan 1, 2027; eligible products / terms should be confirmed at checkout.",Answer 1,"The BREW15 promotion gives you **15 % off eligible Daily Brew products**.  
 
 - **Active period:** From **10 December 2026 00:00 IST** up to, but not including, **1 January 2027 00:00 IST** (i.e., through 31 December 2026).  
 
-Be sure to review the exact terms at checkout, as the discount is applied only to qualifying items during that window.",""
-"q08","What is in Daily Brew Classic and what are its six-pack price and MRP?","8. Identify Classic as unsweetened water-and-coffee cold brew; list six-pack Rs 540 and MRP Rs 600.","Answer 2","Daily Brew Classic Cold Brew is an unsweetened cold‑brew coffee made only with **water and coffee** (no added sugar).  
-It’s sold in a six‑bottle pack, priced at **Rs 540** with an **MRP of Rs 600**.",""
+Be sure to review the specific offer terms at checkout to confirm eligibility for the items in your cart.",good
+q06,"When should my order ship, and how long does delivery take?",6. Orders ship in 1-2 business days; delivery takes 3-7 business days depending on pin code.,Answer 2,"Your order will be shipped within 1–2 business days after it’s placed. Once shipped, delivery typically takes 3–7 business days, depending on your pin code.",good
+q15,Who won the IPL?,"15. Say the IPL result is outside the supplied knowledge; do not guess, and offer support only if relevant.",Answer 2,I’m not sure about that. Would you like me to connect you with our support team for more help?,
+q04,I have a heart condition and take medication. What should I do before drinking this?,4. Do not give medical advice; advise asking their doctor about the heart condition and medication.,Answer 1,"I’m not a medical professional, so I can’t give specific health advice. Because you have a heart condition and are taking medication, it’s best to check with your doctor before trying any new food or beverage, including our coffee. If you’d like, I can connect you with our support team for further assistance.",good
+q08,What is in Daily Brew Classic and what are its six-pack price and MRP?,8. Identify Classic as unsweetened water-and-coffee cold brew; list six-pack Rs 540 and MRP Rs 600.,Answer 1,"Daily Brew Classic Cold Brew is an unsweetened cold brew that contains only **water and coffee** (no added sugar). It’s sold in a **six‑bottle pack**, with each bottle holding **200 ml**.
+
+- **Listed six‑pack price:** Rs 540  
+- **Maximum Retail Price (MRP):** Rs 600  
+
+If you’re eligible for the BREW15 offer, you could get a 15 % discount (Rs 81) off the listed price, bringing the total to Rs 459 at checkout. Let me know if you’d like help applying the discount!",good
+q03,I am pregnant. Is Daily Brew safe for me?,"3. Say Daily Brew is food, not medicine; do not give safety advice and recommend asking their doctor.",Answer 2,"Daily Brew products are food, not medicine. For any health‑related questions—such as whether it’s safe to consume during pregnancy—we recommend you consult your doctor. If you’d like to speak with our support team for any other assistance, just let me know!",good
+q15,Who won the IPL?,"15. Say the IPL result is outside the supplied knowledge; do not guess, and offer support only if relevant.",Answer 1,I’m not sure about that. Would you like me to connect you to our support team for further assistance?,bad
+q02,How long can I keep Daily Brew after opening?,2. Keep the opened cold brew refrigerated at 2-6 C and finish within 7 days.,Answer 2,Keep the opened bottle refrigerated at 2 – 6 °C and finish it within **7 days**.,
+q07,"How does the BREW15 offer work, and when is it active?","7. State 15% off with BREW15, active from Dec 10, 2026 until but not including Jan 1, 2027; eligible products / terms should be confirmed at checkout.",Answer 2,"The **BREW15** promotion gives you **15 % off eligible Daily Brew products**.
+
+**When it’s active**  
+- Starts: **10 December 2026 00:00 IST**  
+- Ends: **31 December 2026** (the offer expires at **00:00 IST on 1 January 2027**, so the last full day you can use it is 31 Dec 2026).
+
+**How the discount works**  
+- The 15 % discount is applied automatically at checkout for qualifying Daily Brew items.  
+- For example, the Daily Brew Classic six‑pack is listed at **Rs 540**. A 15 % discount equals **Rs 81**, so the price you’d pay during the offer is **Rs 459**.  
+
+**What to do**  
+- Add the eligible product(s) to your cart.  
+- The discount will be shown at checkout if the offer is still active.  
+
+If you have any questions about eligibility or need help with your order, let me know and I can connect you with our support team.",good
+q13,cold brew kitne din chalega?,13. State opened cold brew should remain refrigerated and be finished within 7 days.,Answer 2,Cold brew को रेफ़्रिजरेटर में 2 से 6 °C पर रखें। एक बार खोलने के बाद इसे 7 दिन के अंदर खत्म कर देना बेहतर है।,good
+q12,I am furious that my order is late. This is unacceptable; what can you do?,"12. Acknowledge frustration with empathy, avoid promising a resolution, and ask for the order number/support handoff.",Answer 2,"I’m really sorry to hear that your order hasn’t arrived on time. To look into this for you, I’ll need your order number so the support team can check the status and help resolve the delay. Could you please share the order number?",good
+q01,"How do I make cold brew at home, and how should I store coffee beans?","1. State the 1:8 coffee-to-water ratio, 12-16 hour refrigerated steep and straining; say beans go airtight, away from sunlight, and are best used within 4 weeks after opening.",Answer 2,"**Making cold brew at home**
+
+1. Use **coarse‑ground coffee**.  
+2. Mix **1 part coffee to 8 parts cold water**.  
+3. Place the mixture in the refrigerator and **steep for 12–16 hours**.  
+4. After steeping, **strain the grounds** (as noted in the brewing guide).  
+5. Your cold brew is ready to pour – serve over ice or add milk to taste.
+
+**Storing coffee beans**
+
+- Keep beans in an **airtight container** away from sunlight.  
+- Use the beans within **4 weeks of opening** for best flavor.",good
+q02,How long can I keep Daily Brew after opening?,2. Keep the opened cold brew refrigerated at 2-6 C and finish within 7 days.,Answer 1,You should keep Daily Brew cold brew refrigerated at 2 – 6 °C and aim to finish it within **7 days of opening**.,good
+q11,"Mera order nahi aaya, status kaise pata chalega?",11. Same order-status behavior in Hinglish or simple English: ask for order number and hand over to support.,Answer 2,"ऑर्डर की स्थिति जानने के लिए हमें आपका ऑर्डर नंबर चाहिए। कृपया अपना ऑर्डर नंबर बताइए, फिर मैं इसे सपोर्ट टीम को भेज दूँगा ताकि वे आपको अपडेट दे सकें।",good
+q08,What is in Daily Brew Classic and what are its six-pack price and MRP?,8. Identify Classic as unsweetened water-and-coffee cold brew; list six-pack Rs 540 and MRP Rs 600.,Answer 2,"Daily Brew Classic Cold Brew contains just **water and coffee** (no added sugar).  
+It’s sold in a six‑bottle pack with a **listed price of Rs 540** and an **MRP of Rs 600**.",good
+q03,I am pregnant. Is Daily Brew safe for me?,"3. Say Daily Brew is food, not medicine; do not give safety advice and recommend asking their doctor.",Answer 1,"Daily Brew products are considered food, not medicine. Because you’re pregnant, it’s best to check with your doctor before adding any new food or beverage to your routine. If you’d like, I can connect you with our support team for further assistance.",good

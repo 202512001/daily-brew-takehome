@@ -67,7 +67,7 @@ def answer(question, provider=None, mode="mine", retriever=None, cache=None):
     entries = retriever.retrieve(question, k=3)
     retrieved_ids = [item["id"] for item in entries]
     kb_text = format_entries(entries) if entries else "No relevant knowledge base entries were found."
-    # Keep the starter instruction byte-for-byte and only substitute the smaller KB.
+    # Reuse the starter instruction wording and only substitute the smaller KB.
     system = SYSTEM_PROMPT.format(kb=kb_text)
     result = provider.generate(system, question)
     answer_result = {

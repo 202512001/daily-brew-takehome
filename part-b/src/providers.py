@@ -169,7 +169,7 @@ class GroqProvider(RestProvider):
             {
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {key}",
-                "User-Agent": "gutbasket-assignment/1.0",
+                "User-Agent": "daily-brew-assignment/1.0",
             },
             {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "temperature": TEMPERATURE, "max_completion_tokens": output_token_limit()},
         )

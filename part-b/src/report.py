@@ -70,7 +70,7 @@ def ablation_table(results, pricing, scores=None):
             rows.append("| {version} | {inp} | {out} | {cost} | {latency} | {truncated} | {good} | {recall} |".format(
                 version=label, inp=display(metrics["avg_input_tokens"], 1),
                 out=display(metrics["avg_output_tokens"], 1), cost=display(metrics["cost_per_1000_inr"], 2) if metrics["cost_per_1000_inr"] is not None else "N/A (model mismatch)",
-                latency=display(metrics["avg_latency_s"], 3), truncated=metrics["truncated_answers"], good=metrics["good_answers"] if metrics["good_answers"] is not None else "NOT SCORED",
+                latency=display(metrics["avg_latency_s"], 3), truncated=metrics["truncated_answers"], good=metrics["good_answers"] if metrics["good_answers"] is not None else "not scored",
                 recall=display(metrics["retrieval_recall_at_3"], 3),
             ))
     return "\n".join([

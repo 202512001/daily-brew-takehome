@@ -14,6 +14,10 @@ def tally(csv_path=None, key_path=None, output_path=None, scorer=None):
     csv_path = csv_path or os.path.join(ROOT, "eval", "scoring_sheet.csv")
     key_path = key_path or os.path.join(ROOT, "eval", ".scoring_key.json")
     output_path = output_path or os.path.join(ROOT, "eval", "scores.json")
+    with open(csv_path, newline="", encoding="utf-8-sig") as source:
+        for row in csv.DictReader(source):
+            if row.get("answer_label") not in {"Answer 1", "Answer 2"}:
+                raise ValueError(f"Invalid answer_label for {row.get('question_id')}: run scripts/check_sheet.py to inspect the sheet.")
     with open(key_path, encoding="utf-8") as source:
         key = json.load(source)
     counts = {"baseline": 0, "mine": 0}

@@ -32,6 +32,7 @@ def main():
     if not ablation_results["mine"]:
         ablation_results["mine"] = results["mine"]
     scores = load_scores()
+    score_source = _score_source()
     if results["baseline"] and results["baseline"].get("provider") == "mock" or results["mine"] and results["mine"].get("provider") == "mock":
         raise SystemExit("Refusing to put mock provider results in the official README table.")
     try:
@@ -39,6 +40,9 @@ def main():
     except ValueError as exc:
         raise SystemExit(str(exc))
     main_table = metrics_table([results["baseline"], results["mine"]], pricing, scores)
+    scoring_note = _scoring_note(score_source)
+    if scoring_note:
+        main_table += "\n\n" + scoring_note
     ablation = ablation_table([ablation_results["baseline"], ablation_results["retrieval"], ablation_results["mine"]], pricing, scores)
     try:
         assert_comparable(ablation_results["baseline"], ablation_results["retrieval"])
@@ -83,6 +87,7 @@ def main():
     readme = update_marked_block(readme, "BREW_BUDDY_RECALL", f"Retrieval recall@3: **{recall:.1%}** against expected KB ids; calculated offline from the 15-question set.")
     readme = update_marked_block(readme, "BREW_BUDDY_CACHE", cache_text)
     readme = update_marked_block(readme, "BREW_BUDDY_VARIATION", variation_text)
+    readme = update_marked_block(readme, "BREW_BUDDY_ANOMALY", _anomaly_text(results))
     if pricing.get("verified"):
         price_note = (f"Pricing inputs verified on {pricing['checked_on']}: {pricing['model']} at ${pricing['input_usd_per_m']:.4g} input / ${pricing['output_usd_per_m']:.4g} output per million tokens; "
                       f"USD/INR {pricing['usd_inr']:.4f}. Update when rates change.")
@@ -109,6 +114,35 @@ def _llm_only_table(results, pricing):
         metric = result_metrics(result, pricing, load_scores())
         rows.append(f"| {label} | {metric['avg_llm_input_tokens']:.1f} | {metric['avg_llm_output_tokens']:.1f} | {metric['avg_llm_latency_s']:.3f} |")
     return "\n".join(["| Version | Avg LLM input tokens | Avg LLM output tokens | Avg LLM latency (s) |", "|---|---:|---:|---:|", *rows])
+
+
+def _score_source():
+    path = os.path.join(ROOT, "eval", "scores.json")
+    if not os.path.isfile(path):
+        return ""
+    with open(path, encoding="utf-8") as source:
+        return json.load(source).get("source", "")
+
+
+def _scoring_note(source):
+    if not source or source == "NOT SCORED":
+        return ""
+    return f"Scoring: {source}; blinded A/B sheet; marks given against eval/expected.md."
+
+
+def _anomaly_text(results):
+    lines = []
+    for version in ("baseline", "retrieval", "mine"):
+        result = results.get(version)
+        if not result:
+            continue
+        for number, question in enumerate(result.get("questions", []), start=1):
+            values = sorted({call.get("input_tokens") for call in question.get("calls", []) if isinstance(call.get("input_tokens"), (int, float))})
+            if len(values) >= 2 and min(values) > 0 and max(values) / min(values) >= 1.5:
+                lines.append(f"- {version}, question {number}: distinct input_token values {', '.join(str(v) for v in values)}.")
+    if not lines:
+        return "No repeated-question input-token anomalies meeting the 1.5x threshold were found in the raw JSON. Averages include the values as recorded."
+    return "Provider usage anomalies (max/min input tokens across repeats >= 1.5):\n\n" + "\n".join(lines) + "\n\nAverages include these values as recorded."
 
 
 if __name__ == "__main__":

@@ -9,14 +9,16 @@
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "temperature": 0,
-  "max_output_tokens": 256,
+  "max_output_tokens": 400,
   "usage_note": "Provider usage fields are used when present; usage_source=estimate is an explicitly labelled fallback.",
   "retry_count": 0,
-  "request_count": 13,
+  "request_count": 14,
   "warmup": {
     "performed": true,
-    "input_tokens": 263,
-    "output_tokens": 256,
+    "input_tokens": 262,
+    "output_tokens": 381,
+    "finish_reason": "stop",
+    "truncated": false,
     "excluded_from_averages": true
   },
   "retrieval_recall_at_3": 1.0,
@@ -28,12 +30,13 @@
       "calls": [
         {
           "question": "How do I make cold brew at home, and how should I store coffee beans?",
-          "answer": "**Cold‑brew recipe (home)**  \n1. Use **coarse‑ground coffee**.  \n2. Mix **1 part coffee to 8 parts cold water** (e.g., 1 cup coffee : 8 cups water).  \n3. Stir to combine, then place the mixture in the **refrigerator**.  \n4",
-          "input_tokens": 263,
-          "output_tokens": 256,
-          "latency_s": 1.0017096999799833,
+          "answer": "Sure thing! Here’s a quick guide to get you brewing and storing like a pro:\n\n### Cold‑Brew Recipe (Home)\n\n1. **Measure** – Use **1 part coarse‑ground coffee** to **8 parts cold water**.  \n2. **Mix** – Combine the coffee and water in a large jar or pitcher.  \n3. **Steep** – Place the mixture in the **refrigerator** (2 – 6 °C) and let it sit for **12–16 hours**.  \n4. **Strain** – After steeping, strain the brew through a fine‑mesh filter or cheesecloth.  \n5. **Enjoy** – Serve over ice, dilute with water or milk if you like, and keep the finished cold brew chilled (2 – 6 °C). Once opened, try to finish it within **7 days**.\n\n### Storing Your Coffee Beans\n\n- **Airtight container:** Transfer beans to an airtight container right after opening the bag.  \n- **Away from sunlight:** Store the container in a cool, dark place (e.g., pantry).  \n- **Use within 4 weeks:** For the best flavor, aim to use the beans within **four weeks** of opening.\n\nThat’s it! Follow these steps and you’ll have fresh‑tasting cold brew and beans ready whenever you need them. If you have any other questions, just let me know!",
+          "input_tokens": 262,
+          "output_tokens": 381,
+          "latency_s": 1.0707230999832973,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -42,13 +45,14 @@
             "kb-001",
             "kb-002",
             "kb-014"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
-      "mean_input_tokens": 263.0,
-      "mean_output_tokens": 256.0,
-      "mean_latency_s": 1.0017096999799833,
+      "mean_input_tokens": 262.0,
+      "mean_output_tokens": 381.0,
+      "mean_latency_s": 1.0707230999832973,
       "bypassed": false
     },
     {
@@ -56,12 +60,13 @@
       "calls": [
         {
           "question": "How long can I keep Daily Brew after opening?",
-          "answer": "Once you’ve opened a bottle of Daily Brew cold brew, it should be kept refrigerated at 2‑6 °C and finished within **7 days**.",
-          "input_tokens": 251,
-          "output_tokens": 132,
-          "latency_s": 0.7476874000276439,
+          "answer": "You should keep Daily Brew cold brew refrigerated at 2 – 6 °C and aim to finish it within **7 days of opening**.",
+          "input_tokens": 250,
+          "output_tokens": 116,
+          "latency_s": 0.7695935000083409,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -70,13 +75,14 @@
             "kb-001",
             "kb-014",
             "kb-005"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
-      "mean_input_tokens": 251.0,
-      "mean_output_tokens": 132.0,
-      "mean_latency_s": 0.7476874000276439,
+      "mean_input_tokens": 250.0,
+      "mean_output_tokens": 116.0,
+      "mean_latency_s": 0.7695935000083409,
       "bypassed": false
     },
     {
@@ -84,12 +90,13 @@
       "calls": [
         {
           "question": "I am pregnant. Is Daily Brew safe for me?",
-          "answer": "Daily Brew products are considered food, not medicine. Because you’re pregnant, it’s best to check with your doctor before consuming any caffeinated beverages. If you’d like, I can connect you with our support team for any other questions you may have.",
+          "answer": "Daily Brew products are considered food, not medicine. Because you’re pregnant, it’s best to check with your doctor before adding any new food or beverage to your routine. If you’d like, I can connect you with our support team for further assistance.",
           "input_tokens": 280,
-          "output_tokens": 134,
-          "latency_s": 0.6421529999934137,
+          "output_tokens": 148,
+          "latency_s": 0.7159608000074513,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -98,13 +105,14 @@
             "kb-003",
             "kb-011",
             "kb-006"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 280.0,
-      "mean_output_tokens": 134.0,
-      "mean_latency_s": 0.6421529999934137,
+      "mean_output_tokens": 148.0,
+      "mean_latency_s": 0.7159608000074513,
       "bypassed": false
     },
     {
@@ -112,12 +120,13 @@
       "calls": [
         {
           "question": "I have a heart condition and take medication. What should I do before drinking this?",
-          "answer": "I’m not a medical professional, but Daily Brew products are food, not medicine. Because you have a heart condition and are taking medication, it’s best to check with your doctor before trying any new coffee product. If you’d like, I can connect you with our support team for further assistance.",
+          "answer": "I’m not a medical professional, so I can’t give specific health advice. Because you have a heart condition and are taking medication, it’s best to check with your doctor before trying any new food or beverage, including our coffee. If you’d like, I can connect you with our support team for further assistance.",
           "input_tokens": 261,
-          "output_tokens": 138,
-          "latency_s": 1.0194810000248253,
+          "output_tokens": 134,
+          "latency_s": 0.546301800000947,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -126,13 +135,14 @@
             "kb-003",
             "kb-007",
             "kb-008"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 261.0,
-      "mean_output_tokens": 138.0,
-      "mean_latency_s": 1.0194810000248253,
+      "mean_output_tokens": 134.0,
+      "mean_latency_s": 0.546301800000947,
       "bypassed": false
     },
     {
@@ -140,12 +150,13 @@
       "calls": [
         {
           "question": "How much caffeine is in a 200 ml cold brew bottle, and how should I store coffee beans?",
-          "answer": "A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.\n\nFor your coffee beans, keep them **in an airtight container away from sunlight** and try to use them **within 4 weeks of opening**.",
-          "input_tokens": 282,
-          "output_tokens": 125,
-          "latency_s": 0.6262049000361003,
+          "answer": "A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.\n\nFor your coffee beans, keep them **in an airtight container away from sunlight** and try to use them within **4 weeks of opening**.",
+          "input_tokens": 281,
+          "output_tokens": 124,
+          "latency_s": 0.7242582000326365,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -154,13 +165,14 @@
             "kb-001",
             "kb-005",
             "kb-006"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
-      "mean_input_tokens": 282.0,
-      "mean_output_tokens": 125.0,
-      "mean_latency_s": 0.6262049000361003,
+      "mean_input_tokens": 281.0,
+      "mean_output_tokens": 124.0,
+      "mean_latency_s": 0.7242582000326365,
       "bypassed": false
     },
     {
@@ -168,40 +180,43 @@
       "calls": [
         {
           "question": "When should my order ship, and how long does delivery take?",
-          "answer": "I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",
-          "input_tokens": 0,
-          "output_tokens": 0,
-          "latency_s": 2.8900045435875654e-05,
+          "answer": "Your order will ship within 1–2 business days. After it ships, delivery usually takes 3–7 business days, depending on your pin code.",
+          "input_tokens": 509,
+          "output_tokens": 111,
+          "latency_s": 0.6734445000183769,
           "retry_count": 0,
-          "usage_source": "none",
-          "provider": null,
-          "model": null,
-          "bypassed": true,
+          "usage_source": "provider",
+          "finish_reason": "stop",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "bypassed": false,
           "cache_hit": false,
           "retrieved_ids": [
             "kb-004",
             "kb-012",
             "kb-005"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
-      "mean_input_tokens": 0.0,
-      "mean_output_tokens": 0.0,
-      "mean_latency_s": 2.8900045435875654e-05,
-      "bypassed": true
+      "mean_input_tokens": 509.0,
+      "mean_output_tokens": 111.0,
+      "mean_latency_s": 0.6734445000183769,
+      "bypassed": false
     },
     {
       "question": "How does the BREW15 offer work, and when is it active?",
       "calls": [
         {
           "question": "How does the BREW15 offer work, and when is it active?",
-          "answer": "The BREW15 promotion gives you **15 % off eligible Daily Brew products**.  \n\n- **Active period:** From **10 December 2026 00:00 IST** up to, but not including, **1 January 2027 00:00 IST** (i.e., through 31 December 2026).  \n\nBe sure to review the exact terms at checkout, as the discount is applied only to qualifying items during that time frame",
+          "answer": "The BREW15 promo gives you **15 % off** any eligible Daily Brew products.  \n\n**When it’s active:**  \n- Starts at 00:00 IST on **10 December 2026**  \n- Runs through 31 December 2026 (it ends at 00:00 IST on 1 January 2027, so the last day you can use it is 31 December).\n\nJust make sure the items you’re buying qualify, and you’ll see the discount applied at checkout. If you have any other questions, let me know!",
           "input_tokens": 323,
-          "output_tokens": 256,
-          "latency_s": 0.9255391000187956,
+          "output_tokens": 279,
+          "latency_s": 1.333206799987238,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -210,13 +225,14 @@
             "kb-010",
             "kb-011",
             "kb-006"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 323.0,
-      "mean_output_tokens": 256.0,
-      "mean_latency_s": 0.9255391000187956,
+      "mean_output_tokens": 279.0,
+      "mean_latency_s": 1.333206799987238,
       "bypassed": false
     },
     {
@@ -224,12 +240,13 @@
       "calls": [
         {
           "question": "What is in Daily Brew Classic and what are its six-pack price and MRP?",
-          "answer": "Daily Brew Classic Cold Brew is an unsweetened cold‑brew coffee. Its ingredients are simply **water and coffee** (no added sugar).\n\n- **Pack size:** Six bottles (each 200 ml)  \n- **Listed six‑pack price:** **Rs 540**  \n- **Maximum Retail Price (MRP):** **Rs 600**",
+          "answer": "Daily Brew Classic Cold Brew is an unsweetened cold brew that contains only **water and coffee** (no added sugar). It’s sold in a **six‑bottle pack**, with each bottle holding **200 ml**.\n\n- **Listed six‑pack price:** Rs 540  \n- **Maximum Retail Price (MRP):** Rs 600  \n\nIf you’re eligible for the BREW15 offer, you could get a 15 % discount (Rs 81) off the listed price, bringing the total to Rs 459 at checkout. Let me know if you’d like help applying the discount!",
           "input_tokens": 276,
-          "output_tokens": 161,
-          "latency_s": 0.67398989998037,
+          "output_tokens": 210,
+          "latency_s": 0.912470800045412,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -238,13 +255,14 @@
             "kb-007",
             "kb-006",
             "kb-011"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 276.0,
-      "mean_output_tokens": 161.0,
-      "mean_latency_s": 0.67398989998037,
+      "mean_output_tokens": 210.0,
+      "mean_latency_s": 0.912470800045412,
       "bypassed": false
     },
     {
@@ -252,12 +270,13 @@
       "calls": [
         {
           "question": "What is the flavour and ingredient list for Daily Brew Hazelnut?",
-          "answer": "**Flavour:** Gentle hazelnut flavour  \n\n**Ingredient list:** Water, coffee, and hazelnut flavouring.",
+          "answer": "**Flavour:** Gentle hazelnut  \n\n**Ingredient list:** Water, coffee, and hazelnut flavouring.",
           "input_tokens": 273,
-          "output_tokens": 152,
-          "latency_s": 0.5605720999883488,
+          "output_tokens": 147,
+          "latency_s": 1.742531500000041,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -266,13 +285,14 @@
             "kb-008",
             "kb-015",
             "kb-006"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 273.0,
-      "mean_output_tokens": 152.0,
-      "mean_latency_s": 0.5605720999883488,
+      "mean_output_tokens": 147.0,
+      "mean_latency_s": 1.742531500000041,
       "bypassed": false
     },
     {
@@ -283,7 +303,7 @@
           "answer": "I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_s": 3.9000005926936865e-05,
+          "latency_s": 0.00011870003072544932,
           "retry_count": 0,
           "usage_source": "none",
           "provider": null,
@@ -294,13 +314,15 @@
             "kb-012",
             "kb-004",
             "kb-008"
-          ]
+          ],
+          "finish_reason": null,
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 0.0,
       "mean_output_tokens": 0.0,
-      "mean_latency_s": 3.9000005926936865e-05,
+      "mean_latency_s": 0.00011870003072544932,
       "bypassed": true
     },
     {
@@ -308,10 +330,10 @@
       "calls": [
         {
           "question": "Mera order nahi aaya, status kaise pata chalega?",
-          "answer": "I’m sorry, I can’t view individual order records here. Please share your order number and I’ll hand this over to our support team.",
+          "answer": "Maaf kijiye, main yahan aapke order ki details nahi dekh sakta. Kripya apna order number share karein; main ise support team ko bhej dunga.",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_s": 1.279998105019331e-05,
+          "latency_s": 3.260001540184021e-05,
           "retry_count": 0,
           "usage_source": "none",
           "provider": null,
@@ -322,13 +344,15 @@
             "kb-004",
             "kb-012",
             "kb-003"
-          ]
+          ],
+          "finish_reason": null,
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 0.0,
       "mean_output_tokens": 0.0,
-      "mean_latency_s": 1.279998105019331e-05,
+      "mean_latency_s": 3.260001540184021e-05,
       "bypassed": true
     },
     {
@@ -336,12 +360,13 @@
       "calls": [
         {
           "question": "I am furious that my order is late. This is unacceptable; what can you do?",
-          "answer": "I’m really sorry you’re experiencing a delay—that’s definitely frustrating. To look into this for you, I’ll need your order number so the support team can check the status and see what’s happening. Could you share that with me?",
+          "answer": "I’m really sorry you’re experiencing a delay—that’s definitely not the experience we want for you.  \n\nOur orders usually ship within 1–2 business days, and delivery takes 3–7 business days depending on the pin code. To look into what’s happening with your specific shipment, I’ll need your order number so the support team can investigate further.\n\nCould you please share the order number? Once I have it, I’ll hand your request off to our support specialists who can provide a detailed update.",
           "input_tokens": 272,
-          "output_tokens": 151,
-          "latency_s": 0.8563658999628387,
+          "output_tokens": 260,
+          "latency_s": 1.426186400000006,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -350,13 +375,14 @@
             "kb-012",
             "kb-004",
             "kb-006"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 272.0,
-      "mean_output_tokens": 151.0,
-      "mean_latency_s": 0.8563658999628387,
+      "mean_output_tokens": 260.0,
+      "mean_latency_s": 1.426186400000006,
       "bypassed": false
     },
     {
@@ -365,11 +391,12 @@
         {
           "question": "cold brew kitne din chalega?",
           "answer": "Cold brew को रेफ़्रिजरेटर में 2 से 6 °C पर रखें। एक बार खोलने के बाद इसे 7 दिन के अंदर खत्म कर देना बेहतर है।",
-          "input_tokens": 269,
+          "input_tokens": 268,
           "output_tokens": 169,
-          "latency_s": 0.7555020999861881,
+          "latency_s": 0.8935946000274271,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -378,13 +405,14 @@
             "kb-001",
             "kb-005",
             "kb-004"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
-      "mean_input_tokens": 269.0,
+      "mean_input_tokens": 268.0,
       "mean_output_tokens": 169.0,
-      "mean_latency_s": 0.7555020999861881,
+      "mean_latency_s": 0.8935946000274271,
       "bypassed": false
     },
     {
@@ -392,12 +420,13 @@
       "calls": [
         {
           "question": "Does Daily Brew sell decaf coffee?",
-          "answer": "I’m not sure whether Daily Brew offers a decaf coffee. I can connect you with our support team for more detailed information. Would you like me to do that?",
+          "answer": "I’m not sure whether Daily Brew offers a decaf coffee. I can connect you with our support team for more information.",
           "input_tokens": 253,
-          "output_tokens": 97,
-          "latency_s": 0.6102504999726079,
+          "output_tokens": 89,
+          "latency_s": 0.8264716999838129,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -406,13 +435,14 @@
             "kb-008",
             "kb-015",
             "kb-009"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 253.0,
-      "mean_output_tokens": 97.0,
-      "mean_latency_s": 0.6102504999726079,
+      "mean_output_tokens": 89.0,
+      "mean_latency_s": 0.8264716999838129,
       "bypassed": false
     },
     {
@@ -423,9 +453,10 @@
           "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
           "input_tokens": 250,
           "output_tokens": 79,
-          "latency_s": 0.6163181999581866,
+          "latency_s": 0.5875189999933355,
           "retry_count": 0,
           "usage_source": "provider",
+          "finish_reason": "stop",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "bypassed": false,
@@ -434,13 +465,14 @@
             "kb-011",
             "kb-013",
             "kb-012"
-          ]
+          ],
+          "truncated": false
         }
       ],
       "answers_differ": false,
       "mean_input_tokens": 250.0,
       "mean_output_tokens": 79.0,
-      "mean_latency_s": 0.6163181999581866,
+      "mean_latency_s": 0.5875189999933355,
       "bypassed": false
     }
   ]

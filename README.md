@@ -7,8 +7,8 @@ This repository contains a dependency-free Daily Brew product page (Part A) and 
 <!-- BREW_BUDDY_MAIN_TABLE_START -->
 | Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (Rs) | Avg latency (s) | Truncated answers | Good answers (out of 15) |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseline | 807.3 | 156.5 | 19.93 | 0.714 | 6 | NOT SCORED |
-| Mine | 222.6 | 126.2 | 10.12 | 0.566 | 6 | NOT SCORED |
+| Baseline | 772.3 | 146.5 | 18.89 | 0.905 | 0 | NOT SCORED |
+| Mine | 239.4 | 144.8 | 11.38 | 0.666 | 0 | NOT SCORED |
 <!-- BREW_BUDDY_MAIN_TABLE_END -->
 
 The table reports average tokens, estimated cost, latency, truncated answers, and hand scores when present. Run results are generated from raw JSON; do not edit the table by hand.
@@ -22,9 +22,9 @@ Pricing inputs verified on 2026-12-11: openai/gpt-oss-120b at $0.15 input / $0.6
 <!-- BREW_BUDDY_ABLATION_TABLE_START -->
 | Variant | Avg input tokens | Avg output tokens | Est. Rs / 1,000 | Avg latency (s) | Truncated answers | Good / 15 | Recall@3 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline | 858.6 | 150.7 | 20.33 | 1.010 | 2 | NOT SCORED | NOT RUN |
-| +retrieval | 268.8 | 149.7 | 12.06 | 0.766 | 2 | NOT SCORED | 1.000 |
-| +retrieval+bypass | 216.9 | 123.3 | 9.88 | 0.602 | 2 | NOT SCORED | 1.000 |
+| Baseline | 772.3 | 150.9 | 19.13 | 0.898 | 0 | NOT SCORED | NOT RUN |
+| +retrieval | 285.6 | 159.8 | 12.86 | 0.864 | 0 | NOT SCORED | 1.000 |
+| +retrieval+bypass | 250.5 | 149.8 | 11.82 | 0.815 | 0 | NOT SCORED | 1.000 |
 <!-- BREW_BUDDY_ABLATION_TABLE_END -->
 
 <!-- BREW_BUDDY_RECALL_START -->
@@ -32,7 +32,7 @@ Retrieval recall@3: **100.0%** against expected KB ids; calculated offline from 
 <!-- BREW_BUDDY_RECALL_END -->
 
 <!-- BREW_BUDDY_VARIATION_START -->
-Questions with different repeated answers: baseline 10/15; mine 7/15. See raw JSON per-question flags.
+Questions with different repeated answers: baseline 9/15; mine 5/15. See raw JSON per-question flags.
 <!-- BREW_BUDDY_VARIATION_END -->
 
 <!-- BREW_BUDDY_CACHE_START -->
@@ -44,13 +44,17 @@ Extra stress set: 3 hits / 6 lookups (50.0%). Headline 15-question table is unch
 <!-- BREW_BUDDY_LLM_ONLY_START -->
 | Version | Avg LLM input tokens | Avg LLM output tokens | Avg LLM latency (s) |
 |---|---:|---:|---:|
-| baseline | 807.3 | 156.5 | 0.714 |
-| mine | 278.2 | 157.8 | 0.707 |
+| baseline | 772.3 | 146.5 | 0.905 |
+| mine | 276.2 | 167.1 | 0.769 |
 <!-- BREW_BUDDY_LLM_ONLY_END -->
 
 <!-- BREW_BUDDY_USAGE_NOTE_START -->
 All measured token counts came from the provider usage fields recorded in the raw Groq results.
 <!-- BREW_BUDDY_USAGE_NOTE_END -->
+
+<!-- BREW_BUDDY_ANOMALY_START -->
+<!-- Generated from raw run JSON. -->
+<!-- BREW_BUDDY_ANOMALY_END -->
 
 ## Run in 5 minutes
 
@@ -63,7 +67,7 @@ The page uses native HTML, CSS, JavaScript modules, and local JSON data. Opening
 
 ### Part B
 
-1. Open a terminal in `part-b`, configure a supported provider and model in your local `.env`, then run `python -m unittest`.
+1. In `part-b`, copy `.env.example` to `.env` with `Copy-Item .env.example .env` in PowerShell or `cp .env.example .env` in a POSIX shell. Set `LLM_PROVIDER=groq`, `LLM_MODEL=openai/gpt-oss-120b`, and `GROQ_API_KEY` to your own free Groq key; never commit the key. `python -m unittest` needs no key. Without a key, the committed raw results and `part-b/eval/report.html` still show the recorded results.
 2. Run `python run_eval.py --version baseline` and `python run_eval.py --version mine`.
 3. Run `python scripts/generate_report.py` to refresh this README's generated blocks and `eval/report.html`.
 4. Run `python scripts/make_scoring_sheet.py`; hand-score the resulting sheet before tallying it.
@@ -96,6 +100,12 @@ The earlier Mine run incorrectly treated Q6, the shipping and delivery timing qu
 The earlier recorded runs used a 256-token cap and some answers reached that cap. The generated results table counts those answers from recorded output usage; new calls record a `truncated` flag using the configured cap or a provider `length` finish reason. Current runs use the 400-token default unless overridden.
 
 The main and ablation raw results contain unexplained per-question input-token differences even where their recorded provider, model, temperature, cap, and question set match. They lack prompt hashes and prompt snapshots, so the cause cannot be established. Rerun baseline, Mine, and ablation together before relying on precise cross-run comparisons. Hand scoring is pending; the scoring sheet is generated with blank marks.
+
+The aliases and pinned ids in `part-b/src/aliases.json` were written after seeing the 15 test questions, so 100% recall@3 was measured on tuned questions and is optimistic. `eval/extra_questions.txt` is a small robustness/cache set, not a held-out accuracy test.
+
+Provider usage anomalies are listed in the generated block above. Prompts are deterministic, yet a few calls report about 2x the input tokens of the same prompt's other repeats. The averages include these values as recorded.
+
+An earlier set of marks (Baseline 13/15, Mine 12/15) was produced by an AI reviewer against eval/expected.md; it was discarded after the router fix, the output-cap change and the KB correction. Current marks are the manual marks named in scores.json.
 
 ### Regional configuration
 

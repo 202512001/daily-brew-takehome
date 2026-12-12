@@ -230,7 +230,7 @@ function renderPage(product, offers) {
   gallery.append(slides, dots);
 
   const intro = element('section', 'product-intro');
-  intro.append(element('p', 'eyebrow', 'DAILY BREW BY GUTBASKET'), element('h1', '', product.name), element('p', 'subtitle', product.subtitle), element('p', 'short-description', product.shortDescription), element('p', 'first-benefit', product.benefits[0]));
+  intro.append(element('p', 'eyebrow', 'DAILY BREW'), element('h1', '', product.name), element('p', 'subtitle', product.subtitle), element('p', 'short-description', product.shortDescription), element('p', 'first-benefit', product.benefits[0]));
   const ratingLine = element('p', 'rating-line'); ratingLine.setAttribute('aria-label', `${summary.average.toFixed(1)} out of 5 from ${summary.count} sample reviews`);
   ratingLine.append(element('span', 'stars', '★★★★★'), element('span', '', `${summary.average.toFixed(1)} · ${summary.count} reviews`)); intro.append(ratingLine);
 
