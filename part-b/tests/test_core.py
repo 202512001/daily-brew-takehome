@@ -1,4 +1,6 @@
 import csv
+import contextlib
+import io
 import json
 import os
 import re
@@ -17,6 +19,9 @@ from src.regions import load_region
 from scripts.make_scoring_sheet import build_sheet
 from tests.mock_provider import MockProvider
 from src.evaluation import run_version
+from scripts.check_sheet import check as check_scoring_sheet, main as check_sheet_main, normalize as normalize_scoring_sheet
+from scripts.generate_report import _scoring_note
+from scripts.tally import tally
 
 
 class CoreTests(unittest.TestCase):
@@ -245,7 +250,7 @@ class CoreTests(unittest.TestCase):
         for base, dirs, files in os.walk(ROOT):
             dirs[:] = [name for name in dirs if name not in {"__pycache__", ".venv"}]
             for name in files:
-                if name.endswith((".pyc", ".png")) or name == ".env":
+                if name.endswith((".pyc", ".png")) or name in {".env", ".scoring_key.json"}:
                     continue
                 path = os.path.join(base, name)
                 try:
@@ -257,6 +262,100 @@ class CoreTests(unittest.TestCase):
     def test_starter_prompt_is_unchanged(self):
         self.assertIn("Answer ONLY using the knowledge base below.", SYSTEM_PROMPT)
         self.assertIn("Never give medical advice.", SYSTEM_PROMPT)
+
+    def test_scoring_sheet_modes_and_normalization_are_mechanical_and_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "sheet.csv")
+            fields = ["question_id", "question", "expected", "answer_label", "answer", "good_or_bad"]
+            original = [
+                ["q1", "q", "e", "good Answer 1", "answer", ""],
+                ["q2", "q", "e", "bad Answer 2", "answer", " BAD "],
+                ["q3", "q", "e", "good Answer 1", "answer", "bad"],
+                ["q4", "q", "e", "Answer 2", "answer", ""],
+                ["q5", "q", "e", "Answer 1", "answer", "good "],
+            ]
+            def write_rows(values):
+                with open(path, "w", encoding="utf-8-sig", newline="") as target:
+                    writer = csv.writer(target, lineterminator="\r\n")
+                    writer.writerow(fields)
+                    writer.writerows(values)
+            def read_rows():
+                with open(path, encoding="utf-8-sig", newline="") as source:
+                    return list(csv.DictReader(source))
+            write_rows(original)
+            normalize_scoring_sheet(path)
+            rows = read_rows()
+            self.assertEqual(rows[0]["good_or_bad"], "good")
+            self.assertEqual((rows[1]["answer_label"], rows[1]["good_or_bad"]), ("Answer 2", "bad"))
+            self.assertEqual((rows[2]["answer_label"], rows[2]["good_or_bad"]), ("Answer 1", ""))
+            self.assertEqual(rows[3]["good_or_bad"], "")
+            self.assertEqual(rows[4]["good_or_bad"], "good")
+            with open(path, "rb") as source:
+                first_normalized = source.read()
+            os.remove(os.path.join(directory, "scoring_sheet.backup.csv"))
+            normalize_scoring_sheet(path)
+            with open(path, "rb") as source:
+                self.assertEqual(source.read(), first_normalized)
+            self.assertTrue(first_normalized.startswith(b"\xef\xbb\xbf"))
+            self.assertIn(b"\r\n", first_normalized)
+            self.assertTrue(os.path.exists(os.path.join(directory, "scoring_sheet.backup.csv")))
+            self.assertEqual(check_scoring_sheet(path), 1)
+            os.remove(os.path.join(directory, "scoring_sheet.backup.csv"))
+            normalize_scoring_sheet(path)
+            with open(path, "rb") as source:
+                self.assertEqual(source.read(), first_normalized)
+            os.remove(os.path.join(directory, "scoring_sheet.backup.csv"))
+            normalize_scoring_sheet(path, blank_all=True)
+            self.assertTrue(all(not row["good_or_bad"] for row in read_rows()))
+            self.assertTrue(all(row["answer_label"] in {"Answer 1", "Answer 2"} for row in read_rows()))
+
+    def test_tally_rejects_noncanonical_answer_label_before_key_read(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sheet = os.path.join(directory, "sheet.csv")
+            with open(sheet, "w", newline="", encoding="utf-8") as target:
+                writer = csv.DictWriter(target, fieldnames=["question_id", "answer_label", "good_or_bad"])
+                writer.writeheader()
+                writer.writerow({"question_id": "q1", "answer_label": "good Answer 1", "good_or_bad": "good"})
+            with self.assertRaisesRegex(ValueError, "scripts/check_sheet.py"):
+                tally(sheet, os.path.join(directory, "missing-key.json"), os.path.join(directory, "scores.json"), "Tester")
+
+    def test_generated_scoring_line_uses_source_only_when_scored(self):
+        self.assertEqual(_scoring_note("NOT SCORED"), "")
+        self.assertEqual(
+            _scoring_note("manual scoring by Ada"),
+            "Scoring: manual scoring by Ada; blinded A/B sheet; marks given against eval/expected.md.",
+        )
+
+    def test_check_sheet_refuses_existing_backup_for_both_modes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sheet = os.path.join(directory, "sheet.csv")
+            backup = os.path.join(directory, "scoring_sheet.backup.csv")
+            with open(sheet, "w", newline="", encoding="utf-8") as target:
+                writer = csv.DictWriter(target, fieldnames=["question_id", "question", "expected", "answer_label", "answer", "good_or_bad"])
+                writer.writeheader()
+                writer.writerow({"question_id": "q1", "question": "q", "expected": "e", "answer_label": "good Answer 1", "answer": "a", "good_or_bad": ""})
+            with open(sheet, "rb") as source:
+                original_sheet = source.read()
+            with open(backup, "wb") as target:
+                target.write(b"existing backup sentinel")
+            for mode in ("--normalize", "--blank-all"):
+                with self.subTest(mode=mode), contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    self.assertEqual(check_sheet_main([mode, sheet]), 1)
+                    self.assertIn("backup already exists", stderr.getvalue())
+            with open(sheet, "rb") as source:
+                self.assertEqual(source.read(), original_sheet)
+            with open(backup, "rb") as source:
+                self.assertEqual(source.read(), b"existing backup sentinel")
+
+    def test_tally_still_requires_scorer(self):
+        with self.assertRaisesRegex(ValueError, "--scorer"):
+            tally(scorer=" ")
+
+    def test_unscored_ablation_rows_use_lowercase_not_scored(self):
+        from src.report import ablation_table
+        result = {"status": "COMPLETE", "version": "mine", "model": "fixture", "questions": [{"calls": [{"input_tokens": 10, "output_tokens": 4, "latency_s": .1}]}]}
+        table = ablation_table([result], {"model": "other", "input_usd_per_m": 0, "output_usd_per_m": 0, "usd_inr": 1})
+        self.assertIn("| +retrieval+bypass | 10.0 | 4.0 | N/A (model mismatch) | 0.100 | 0 | not scored |", table)
 
 
 if __name__ == "__main__":

@@ -7,8 +7,10 @@ This repository contains a dependency-free Daily Brew product page (Part A) and 
 <!-- BREW_BUDDY_MAIN_TABLE_START -->
 | Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (Rs) | Avg latency (s) | Truncated answers | Good answers (out of 15) |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseline | 772.3 | 146.5 | 18.89 | 0.905 | 0 | NOT SCORED |
-| Mine | 239.4 | 144.8 | 11.38 | 0.666 | 0 | NOT SCORED |
+| Baseline | 772.3 | 146.5 | 18.89 | 0.905 | 0 | 14 |
+| Mine | 239.4 | 144.8 | 11.38 | 0.666 | 0 | 15 |
+
+Scoring: manual scoring by Shruti; blinded A/B sheet; marks given against eval/expected.md.
 <!-- BREW_BUDDY_MAIN_TABLE_END -->
 
 The table reports average tokens, estimated cost, latency, truncated answers, and hand scores when present. Run results are generated from raw JSON; do not edit the table by hand.
@@ -22,9 +24,9 @@ Pricing inputs verified on 2026-12-11: openai/gpt-oss-120b at $0.15 input / $0.6
 <!-- BREW_BUDDY_ABLATION_TABLE_START -->
 | Variant | Avg input tokens | Avg output tokens | Est. Rs / 1,000 | Avg latency (s) | Truncated answers | Good / 15 | Recall@3 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline | 772.3 | 150.9 | 19.13 | 0.898 | 0 | NOT SCORED | NOT RUN |
-| +retrieval | 285.6 | 159.8 | 12.86 | 0.864 | 0 | NOT SCORED | 1.000 |
-| +retrieval+bypass | 250.5 | 149.8 | 11.82 | 0.815 | 0 | NOT SCORED | 1.000 |
+| Baseline | 772.3 | 150.9 | 19.13 | 0.898 | 0 | 14 | NOT RUN |
+| +retrieval | 285.6 | 159.8 | 12.86 | 0.864 | 0 | not scored | 1.000 |
+| +retrieval+bypass | 250.5 | 149.8 | 11.82 | 0.815 | 0 | 15 | 1.000 |
 <!-- BREW_BUDDY_ABLATION_TABLE_END -->
 
 <!-- BREW_BUDDY_RECALL_START -->
@@ -53,7 +55,11 @@ All measured token counts came from the provider usage fields recorded in the ra
 <!-- BREW_BUDDY_USAGE_NOTE_END -->
 
 <!-- BREW_BUDDY_ANOMALY_START -->
-<!-- Generated from raw run JSON. -->
+Provider usage anomalies (max/min input tokens across repeats >= 1.5):
+
+- mine, question 4: distinct input_token values 261, 517.
+
+Averages include these values as recorded.
 <!-- BREW_BUDDY_ANOMALY_END -->
 
 ## Run in 5 minutes

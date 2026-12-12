@@ -67,8 +67,10 @@ def check(path):
 
 
 def normalize(path, blank_all=False):
-    raw, bom, newline, rows = read_sheet(path)
     backup = os.path.join(os.path.dirname(os.path.abspath(path)), os.path.basename(BACKUP))
+    if os.path.exists(backup):
+        raise FileExistsError(f"Refusing to normalize: backup already exists at {backup}.")
+    raw, bom, newline, rows = read_sheet(path)
     shutil.copy2(path, backup)
     for number, row in enumerate(rows, start=2):
         label = row.get("answer_label", "")
@@ -105,7 +107,11 @@ def main(argv=None):
     parser.add_argument("sheet", nargs="?", default=DEFAULT_SHEET)
     args = parser.parse_args(argv)
     if args.normalize or args.blank_all:
-        normalize(args.sheet, blank_all=args.blank_all)
+        try:
+            normalize(args.sheet, blank_all=args.blank_all)
+        except FileExistsError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
         if args.normalize:
             return check(args.sheet)
         print("Cleared all marks and label prefixes.")

@@ -1,9 +1,11 @@
 {
-    "good_answers":  {
-
-                     },
-    "total_answers":  {
-
-                      },
-    "source":  "NOT SCORED"
+  "good_answers": {
+    "baseline": 14,
+    "mine": 15
+  },
+  "total_answers": {
+    "baseline": 15,
+    "mine": 15
+  },
+  "source": "manual scoring by Shruti"
 }

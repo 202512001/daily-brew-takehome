@@ -10,4 +10,7 @@ __pycache__/
 *.py[cod]
 part-b/.env
 part-b/eval/.scoring_key.json
+part-b/eval/scoring_sheet.backup.csv
+*.pyc
+.vscode/
 
