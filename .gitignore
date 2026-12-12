@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+part-b/.env
+part-b/eval/.scoring_key.json
+

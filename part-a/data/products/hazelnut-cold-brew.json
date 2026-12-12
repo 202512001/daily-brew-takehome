@@ -1,0 +1,36 @@
+{
+  "slug": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "subtitle": "A smooth cold brew with a nutty hazelnut note.",
+  "shortDescription": "Slow-steeped coffee with a gentle hazelnut flavour for a mellow, ready-to-pour coffee break.",
+  "bottleLabel": "200 ml",
+  "purchaseLabel": "6-bottle pack",
+  "purchaseUnit": "pack",
+  "theme": { "page": "#F8EFE6", "nude": "#EDD9C5", "sand": "#E0CCB4", "accent": "#74462B", "deep": "#3B2A20", "muted": "#625044" },
+  "price": { "current": 570, "mrp": 630, "currency": "INR" },
+  "gallery": [
+    { "title": "Hazelnut cold brew", "description": "Daily Brew Hazelnut Cold Brew bottle", "kind": "bottles" },
+    { "title": "Coffee and hazelnut", "description": "Coffee beans with a warm hazelnut accent", "kind": "beans" },
+    { "title": "A mellow pour", "description": "Hazelnut cold brew poured into a glass", "kind": "glass" }
+  ],
+  "benefits": ["Slow-steeped coffee with a mellow hazelnut note", "Ready to pour straight from the fridge", "A convenient bottle for a coffee break at home or work"],
+  "brandPhrases": ["A soft hazelnut note", "Cold brewed slowly", "Gut-friendly coffee ritual"],
+  "ingredients": "Water, coffee, hazelnut flavouring.",
+  "howToServe": ["Keep refrigerated and chill well.", "Shake gently, then open the bottle.", "Pour over ice, or add milk to taste."],
+  "storageNote": "Keep refrigerated at 2–6 °C. Once opened, refrigerate and finish within 7 days.",
+  "faqs": [
+    { "question": "What does the hazelnut cold brew taste like?", "answer": "It pairs slow-steeped coffee with a gentle hazelnut flavour for a mellow cup." },
+    { "question": "How should I store the bottle?", "answer": "Keep it refrigerated at 2–6 °C. Once opened, finish within 7 days." },
+    { "question": "How much caffeine is in a 200 ml bottle?", "answer": "A 200 ml bottle contains about 150 mg of caffeine." },
+    { "question": "When will my order arrive, and who should check before drinking?", "answer": "Orders ship in 1–2 business days; delivery takes 3–7 business days depending on your pin code. Daily Brew is food, not medicine. If you are pregnant, have a heart condition, or take medication, please consult your doctor." }
+  ],
+  "reviews": [
+    { "name": "Sana", "rating": 5, "date": "2026-10-18", "title": "Lovely nutty note", "text": "The hazelnut flavour is gentle and works well over ice." },
+    { "name": "Dev", "rating": 4, "date": "2026-10-11", "title": "Easy afternoon coffee", "text": "Convenient to chill and pour. I like it with oat milk." },
+    { "name": "Rhea", "rating": 5, "date": "2026-10-07", "title": "Smooth taste", "text": "A pleasant coffee taste with a light hazelnut finish." },
+    { "name": "Neil", "rating": 4, "date": "2026-09-30", "title": "Good chilled", "text": "Nice straight from the fridge and not too sweet for me." },
+    { "name": "Anya", "rating": 5, "date": "2026-09-22", "title": "A new favourite", "text": "I keep one ready for a quick coffee break." },
+    { "name": "Arjun", "rating": 3, "date": "2026-09-17", "title": "Flavourful", "text": "Good coffee, though I would prefer a little less hazelnut." }
+  ],
+  "seo": { "title": "Daily Brew Hazelnut Cold Brew", "description": "Slow-steeped cold brew with a gentle hazelnut flavour." }
+}

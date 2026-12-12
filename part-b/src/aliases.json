@@ -1,0 +1,15 @@
+{
+  "kitne din chalega": {"terms": ["how many days shelf life opened"], "ids": ["kb-001"]},
+  "khulne ke baad": {"terms": ["after opening opened shelf life"], "ids": ["kb-001"]},
+  "pregnant": {"terms": ["pregnancy garbhavati"], "ids": ["kb-003"]},
+  "garbhavati": {"terms": ["pregnancy pregnant"], "ids": ["kb-003"]},
+  "heart condition": {"terms": ["heart conditions medical"], "ids": ["kb-003"]},
+  "medicine": {"terms": ["medication doctor health"], "ids": ["kb-003"]},
+  "order nahi aaya": {"terms": ["order status not arrived"], "ids": ["kb-004", "kb-012"]},
+  "mera order": {"terms": ["my order status"], "ids": ["kb-004", "kb-012"]},
+  "delivery kab": {"terms": ["delivery when time"], "ids": ["kb-004"]},
+  "thanda coffee": {"terms": ["cold brew coffee chilled"], "ids": ["kb-009"]},
+  "coffee beans": {"terms": ["coffee beans airtight sunlight storage"], "ids": ["kb-001"]},
+  "kitna caffeine": {"terms": ["how much caffeine mg"], "ids": ["kb-005"]},
+  "chhutti": {"terms": ["holiday"], "ids": []}
+}

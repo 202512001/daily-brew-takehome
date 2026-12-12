@@ -1,0 +1,35 @@
+[
+  {
+    "id": "december-brew15",
+    "type": "percent",
+    "percentOff": 15,
+    "message": "Take 15% off your brew",
+    "code": "BREW15",
+    "startsAt": "2026-12-10T00:00:00+05:30",
+    "endsAt": "2027-01-01T00:00:00+05:30",
+    "priority": 10,
+    "appliesTo": ["all"]
+  },
+  {
+    "id": "early-bird",
+    "type": "buy-x-get-y",
+    "message": "Buy 2 packs, get 1 free",
+    "startsAt": "2026-11-01T00:00:00+05:30",
+    "endsAt": "2026-11-30T23:59:59+05:30",
+    "priority": 2,
+    "appliesTo": ["all"],
+    "buyQuantity": 2,
+    "freeQuantity": 1
+  },
+  {
+    "id": "new-year-brew",
+    "type": "percent",
+    "percentOff": 10,
+    "message": "Start the year with 10% off",
+    "code": "NEWBREW10",
+    "startsAt": "2027-01-01T00:00:00+05:30",
+    "endsAt": "2027-01-15T23:59:59+05:30",
+    "priority": 5,
+    "appliesTo": ["classic-cold-brew"]
+  }
+]

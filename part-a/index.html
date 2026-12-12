@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6F0">
+  <title>Daily Brew Cold Brew</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to product</a>
+  <div id="preview-chip" class="preview-chip" hidden></div>
+  <div id="offer-region" aria-label="Current offer" role="region"></div>
+  <header class="site-header"><a class="brand" href="./"><span class="brand-name">Daily Brew</span><span class="brand-by">by Gutbasket</span></a><span class="header-note">SLOW STEEPED · READY WHEN YOU ARE</span></header>
+  <main id="main" tabindex="-1">
+    <nav id="product-switcher" class="product-switcher" aria-label="Choose a product"></nav>
+    <div id="product-root" aria-live="polite"><p class="loading">Preparing your brew…</p></div>
+  </main>
+  <footer class="site-footer"><div class="footer-brand">Daily Brew by Gutbasket</div><p class="footer-note">A little patience. A lot of coffee.</p></footer>
+  <script>
+    // This runs before a browser blocks the ES module when the page is opened from file://.
+    if (location.protocol === 'file:') {
+      const message = document.createElement('p');
+      message.className = 'error-card';
+      message.textContent = 'To load product content, serve this folder over HTTP. From part-a run `python3 -m http.server`, then open http://localhost:8000.';
+      document.querySelector('#product-root').replaceChildren(message);
+    }
+  </script>
+  <script type="module" src="./src/render.js"></script>
+</body>
+</html>

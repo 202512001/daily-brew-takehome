@@ -1,0 +1,6 @@
+{
+  "name": "daily-brew-product-page",
+  "private": true,
+  "type": "module",
+  "description": "No-dependency product page prototype"
+}

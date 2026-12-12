@@ -1,0 +1,36 @@
+{
+  "slug": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew, 200 ml x 6 pack",
+  "subtitle": "Slow-steeped coffee, ready when you are.",
+  "shortDescription": "A smooth, unsweetened cold brew made for an easy coffee break. Six 200 ml bottles, chilled and ready to pour.",
+  "bottleLabel": "200 ml",
+  "purchaseLabel": "6-bottle pack",
+  "purchaseUnit": "pack",
+  "theme": { "page": "#FAF6F0", "nude": "#EFE3D3", "sand": "#E0CCB4", "accent": "#7A4229", "deep": "#3B2A20", "muted": "#625044" },
+  "price": { "current": 540, "mrp": 600, "currency": "INR" },
+  "gallery": [
+    { "title": "The classic six-pack", "description": "Six bottles of Daily Brew Classic Cold Brew", "kind": "bottles" },
+    { "title": "Coffee, slowly steeped", "description": "Coffee beans and a glass of cold brew", "kind": "beans" },
+    { "title": "Pour over ice", "description": "A glass of cold brew served over ice", "kind": "glass" }
+  ],
+  "benefits": ["Slow-steeped for a smooth, balanced coffee taste", "Unsweetened, with no added sugar", "Six ready-to-pour bottles for your fridge"],
+  "brandPhrases": ["No added sugar", "Cold brewed slowly", "Gut-friendly coffee ritual"],
+  "ingredients": "Water, coffee. No added sugar.",
+  "howToServe": ["Keep refrigerated and chill well.", "Shake gently, then open the bottle.", "Pour over ice or enjoy chilled. Serve as is, or add milk to taste."],
+  "storageNote": "Keep refrigerated at 2–6 °C. Once opened, refrigerate and finish within 7 days.",
+  "faqs": [
+    { "question": "How should I store it after opening?", "answer": "Keep the bottle refrigerated at 2–6 °C and finish it within 7 days of opening." },
+    { "question": "How much caffeine is in a bottle?", "answer": "Each 200 ml bottle contains about 150 mg of caffeine." },
+    { "question": "When will my order arrive?", "answer": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on your pin code." },
+    { "question": "Can I drink this during pregnancy or with a health condition?", "answer": "Daily Brew is food, not medicine. If you are pregnant, have a heart condition, or take medication, please consult your doctor." }
+  ],
+  "reviews": [
+    { "name": "Aarav", "rating": 5, "date": "2026-10-12", "title": "Smooth and easy", "text": "A mellow coffee taste and very convenient for busy mornings." },
+    { "name": "Nisha", "rating": 4, "date": "2026-10-08", "title": "Good over ice", "text": "I pour it over ice and add a splash of milk. Nice and simple." },
+    { "name": "Kabir", "rating": 5, "date": "2026-10-02", "title": "A fridge staple", "text": "The six bottles make it easy to have coffee ready at home." },
+    { "name": "Meera", "rating": 4, "date": "2026-09-28", "title": "Just right", "text": "Balanced and not sweet. I like it chilled in the afternoon." },
+    { "name": "Ishaan", "rating": 5, "date": "2026-09-21", "title": "Convenient pack", "text": "Tastes clean and saves me time on workdays." },
+    { "name": "Tara", "rating": 3, "date": "2026-09-15", "title": "A little strong for me", "text": "Good quality, though I prefer it mixed with more milk." }
+  ],
+  "seo": { "title": "Daily Brew Classic Cold Brew, 200 ml x 6", "description": "Smooth, unsweetened, slow-steeped cold brew in a six-bottle pack." }
+}

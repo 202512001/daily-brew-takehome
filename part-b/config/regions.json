@@ -1,0 +1,26 @@
+{
+  "base_region": "in",
+  "regions": {
+    "in": {
+      "currency": "INR",
+      "price_list": {"classic_6_pack": 540, "classic_mrp": 600},
+      "delivery_times": "Ships in 1-2 business days; delivery takes 3-7 business days depending on pin code.",
+      "languages": ["English", "Hindi"],
+      "language_instruction": "Reply in the language used by the customer when supported; keep product facts grounded in the shared KB.",
+      "support_handoff": "Please share your order number and I will hand this over to our support team.",
+      "kb_overrides": {}
+    },
+    "ae": {
+      "illustrative_only": true,
+      "currency": "AED",
+      "price_list": {"classic_6_pack": "ILLUSTRATIVE PLACEHOLDER - confirm local price", "classic_mrp": "ILLUSTRATIVE PLACEHOLDER - confirm local price"},
+      "delivery_times": "ILLUSTRATIVE PLACEHOLDER - confirm service coverage and delivery promise.",
+      "languages": ["English", "Arabic"],
+      "language_instruction": "ILLUSTRATIVE: reply in English or Arabic to match the customer's language; use a human-reviewed Arabic translation before launch.",
+      "support_handoff": "ILLUSTRATIVE: Please share your order number and our UAE support team will follow up.",
+      "kb_overrides": {
+        "kb-004": {"text": "ILLUSTRATIVE PLACEHOLDER - replace with confirmed UAE dispatch and delivery policy."}
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "input_usd_per_m": 0.15,
+  "output_usd_per_m": 0.60,
+  "usd_inr": 92.7148,
+  "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-120b | https://www.rbi.org.in/",
+  "checked_on": "2026-12-11",
+  "verified": true,
+  "notes": "Groq standard published pricing: $0.15 input and $0.60 output per million tokens. USD/INR reference rate 92.7148, as at 1 pm IST on 2026-12-10. Actual free-tier usage may cost zero; this is a comparable standard-rate estimate."
+}

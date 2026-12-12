@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "NOT RUN",
+  "version": "retrieval",
+  "reason": "Set LLM_MODEL in .env to a currently supported provider model id",
+  "question_count": 15,
+  "questions": [],
+  "repeats": 1,
+  "provider": null,
+  "model": null,
+  "temperature": 0,
+  "max_output_tokens": 256
+}
